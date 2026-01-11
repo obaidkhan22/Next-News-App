@@ -1,5 +1,14 @@
+import NewsList from "@/components/NewsList";
+import { getLatestNews } from "@/lib/news";
+
 const LatestNewsPage = () => {
-  return <div>LatestNews Page</div>;
+  const latestNews = getLatestNews();
+  return (
+    <>
+      <h2>Latest News</h2>
+      <NewsList news={latestNews} />
+    </>
+  );
 };
 
 export default LatestNewsPage;

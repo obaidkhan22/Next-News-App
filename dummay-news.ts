@@ -1,4 +1,13 @@
-export const DUMMY_NEWS = [
+export interface DUMMY_NEWSType {
+  id: string;
+  slug: string;
+  title: string;
+  date: string;
+  image: string;
+  content: string;
+}
+
+export const DUMMY_NEWS: DUMMY_NEWSType[] = [
   {
     id: "n1",
     slug: "will-ai-replace-humans",
