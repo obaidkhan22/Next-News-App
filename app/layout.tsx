@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import "./globals.css";
+import MainHeader from "@/components/MainHeader";
 
 export const metadata = {
   title: "Next.js News",
@@ -9,7 +10,12 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <div id="page">
+          <MainHeader />
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
