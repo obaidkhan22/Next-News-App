@@ -9,9 +9,12 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     notFound();
   }
   return (
-    <div className="full-screen">
-      <h2>Intercepted!</h2>
-      <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
+    <div className="model-backdrop">
+      <dialog className="model" open>
+        <div className="fullscreen-image">
+          <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
+        </div>
+      </dialog>
     </div>
   );
 };
