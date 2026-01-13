@@ -9,7 +9,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     notFound();
   }
   return (
-    <div className="full-screen">
+    <div className="fullscreen-image">
       <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
     </div>
   );
