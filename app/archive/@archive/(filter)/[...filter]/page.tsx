@@ -32,6 +32,14 @@ const FilteredNews = async ({
   if (news && news.length > 0) {
     newsContent = <NewsList news={news} />;
   }
+
+  if (
+    (selectedMonth && !getAvailableNewsYears().includes(+selectedYear)) ||
+    (selectedMonth &&
+      !getAvailableNewsMonths(selectedYear).includes(+selectedMonth))
+  ) {
+    throw new Error("Invalid Filter.");
+  }
   return (
     <>
       <header id="archive-header">
