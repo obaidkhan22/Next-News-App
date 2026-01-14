@@ -1,6 +1,10 @@
 import NewsList from "@/components/NewsList";
 import { getLatestNews } from "@/lib/news";
 
+export const metadata = {
+  title: "Latest News",
+  description: "explore latest news around the world.",
+};
 const LatestNewsPage = () => {
   const latestNews = getLatestNews();
   return (

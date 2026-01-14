@@ -1,6 +1,10 @@
 import { getAvailableNewsYears } from "@/lib/news";
 import Link from "next/link";
 
+export const metadata = {
+  title: "News Archive",
+  description: "Read news from different periods.",
+};
 const ArchiveNewsPage = () => {
   const links = getAvailableNewsYears();
   return (

@@ -2,6 +2,21 @@ import { notFound } from "next/navigation";
 import { DUMMY_NEWS } from "@/dummay-news";
 import Link from "next/link";
 
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export async function generateMetadata({ params, searchParams }: Props) {
+  const { slug } = await params;
+  const image = DUMMY_NEWS.find((image) => image.slug === slug);
+
+  return {
+    title: image?.title,
+    description: image?.content,
+  };
+}
+
 const NewsDetails = async ({
   params,
 }: {
