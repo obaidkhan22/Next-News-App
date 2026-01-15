@@ -1,7 +1,7 @@
-import { DUMMY_NEWSType } from "@/dummay-news";
+import { NEWSType } from "@/dummay-news";
 import Link from "next/link";
 
-const NewsList = ({ news }: { news: DUMMY_NEWSType[] }) => {
+const NewsList = ({ news }: { news: NEWSType[] }) => {
   return (
     <ul className="news-list">
       {news.map((news) => (

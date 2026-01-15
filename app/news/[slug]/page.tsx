@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 import { DUMMY_NEWS } from "@/dummay-news";
 import Link from "next/link";
+import { getNewsItem } from "@/lib/news";
+import Image from "next/image";
 
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export async function generateMetadata({ params, searchParams }: Props) {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const image = DUMMY_NEWS.find((image) => image.slug === slug);
 
@@ -23,7 +25,8 @@ const NewsDetails = async ({
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
-  const news = DUMMY_NEWS.find((news) => news.slug === slug);
+  const news = await getNewsItem(slug);
+
   if (!news) {
     notFound();
   }
@@ -31,7 +34,13 @@ const NewsDetails = async ({
     <article className="news-article">
       <header>
         <Link href={`/news/${news.slug}/image`}>
-          <img src={`/images/news/${news.image}`} alt={news.title} />
+          <Image
+            style={{ width: "400px" }}
+            width={220}
+            height={300}
+            src={`/images/news/${news.image}`}
+            alt={news.title}
+          />
         </Link>
         <h1>{news.title}</h1>
         <time dateTime={news.date}>{news.date}</time>

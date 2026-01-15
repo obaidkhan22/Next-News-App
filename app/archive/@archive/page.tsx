@@ -5,8 +5,8 @@ export const metadata = {
   title: "News Archive",
   description: "Read news from different periods.",
 };
-const ArchiveNewsPage = () => {
-  const links = getAvailableNewsYears();
+const ArchiveNewsPage = async () => {
+  const links = await getAvailableNewsYears();
   return (
     <header id="archive-header">
       <nav>

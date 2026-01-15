@@ -5,8 +5,8 @@ export const metadata = {
   title: "Latest News",
   description: "explore latest news around the world.",
 };
-const LatestNewsPage = () => {
-  const latestNews = getLatestNews();
+const LatestNewsPage = async () => {
+  const latestNews = await getLatestNews();
   return (
     <>
       <h2>Latest News</h2>

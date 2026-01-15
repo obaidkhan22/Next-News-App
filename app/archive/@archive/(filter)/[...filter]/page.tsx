@@ -1,4 +1,5 @@
 import NewsList from "@/components/NewsList";
+import { NEWSType } from "@/dummay-news";
 import {
   getAvailableNewsMonths,
   getAvailableNewsYears,
@@ -16,15 +17,15 @@ const FilteredNews = async ({
 
   const selectedYear = filter?.[0];
   const selectedMonth = filter?.[1];
-  let links = getAvailableNewsYears();
+  let links = await getAvailableNewsYears();
 
-  let news;
+  let news: NEWSType[] = [];
   if (selectedYear && !selectedMonth) {
-    news = getNewsForYear(Number(selectedYear));
+    news = await getNewsForYear(selectedYear);
     links = getAvailableNewsMonths(selectedYear);
   }
   if (selectedYear && selectedMonth) {
-    news = getNewsForYearAndMonth(Number(selectedYear), Number(selectedMonth));
+    news = await getNewsForYearAndMonth(selectedYear, selectedMonth);
     links = [];
   }
 
@@ -33,10 +34,11 @@ const FilteredNews = async ({
     newsContent = <NewsList news={news} />;
   }
 
+  const newsYears = await getAvailableNewsYears();
   if (
-    (selectedMonth && !getAvailableNewsYears().includes(+selectedYear)) ||
+    (selectedMonth && !newsYears.includes(selectedYear)) ||
     (selectedMonth &&
-      !getAvailableNewsMonths(selectedYear).includes(+selectedMonth))
+      !getAvailableNewsMonths(selectedYear).includes(selectedMonth))
   ) {
     throw new Error("Invalid Filter.");
   }
