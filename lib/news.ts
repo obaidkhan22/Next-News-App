@@ -1,7 +1,10 @@
 import { DUMMY_NEWS, type DUMMY_NEWSType } from "@/dummay-news";
+import sqlite from "better-sqlite3";
+
+const db = sqlite("data.db");
 
 export function getAllNews() {
-  return DUMMY_NEWS;
+  return db.prepare<[], DUMMY_NEWSType>("SELECT * FROM news").all();
 }
 
 export function getLatestNews() {
